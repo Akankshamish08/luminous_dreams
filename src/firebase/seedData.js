@@ -1,184 +1,349 @@
 export const initialProducts = [
-  // --- CANDLES ---
+  // --- REAL CANDLES FROM LUMINOUS DREAMS (luminousdreams.in) ---
   {
-    id: "candle-amber-noir",
-    name: "Amber Noir Hand-Poured Soy Candle",
+    id: "candle-rose-petal",
+    name: "Rose Petal Scented Candle",
     category: "candles",
     subCategory: "scented",
-    price: 1899,
-    discountPrice: 1599,
+    price: 450,
+    discountPrice: 350,
     rating: 4.9,
     reviewCount: 38,
     stock: 25,
     isFeatured: true,
     isBestSeller: true,
     isNewArrival: false,
+    sku: "LDA98112BA",
+    badge: "Premium Handmade",
     images: [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1572726729437-3732efc7429c?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779797028347_1000000677.jpg?alt=media&token=ff8bfa64-e02d-49cd-aa5e-65cf9e85a199",
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "Immerse your space in the sultry warmth of rare dark amber, Madagascar vanilla, and smoky cedarwood. Hand-poured in small batches using 100% natural organic soy wax and lead-free cotton wicks.",
-    scents: ["Dark Amber", "Vanilla Orchid", "Smoky Cedar"],
+    description: "Handcrafted rose petal candles made to create a warm, calming, and romantic ambiance. Infused with soft floral charm and a soothing glow, these candles are perfect for cozy evenings, self-care moments, elegant décor, or thoughtful gifting. 🌹🕯️✨",
+    scents: ["Rose", "White Oud", "Vanilla"],
     variants: [
-      { name: "Classic Jar (250g)", burnTime: "55 Hours" },
-      { name: "Grand Jar (450g)", burnTime: "95 Hours" }
+      { name: "Glass Tumbler (220g)", burnTime: "50 Hours" },
+      { name: "Grand Jar (400g)", burnTime: "85 Hours" }
     ],
     details: [
-      "100% Natural Soy Wax",
-      "Cruelty-free & Phthalate-free fragrance oils",
-      "Burn time approx 55-60 hours",
-      "Frosted amber glass vessel with gold foil embossed lid"
+      "100% Pure Organic Soy Wax",
+      "Lead-free natural cotton wick",
+      "Real botanical rose petals embedded in wax",
+      "Reusable glass vessel"
     ]
   },
   {
-    id: "candle-golden-santorini",
-    name: "Golden Santorini Citrus & Fig Candle",
+    id: "candle-lavender-blush",
+    name: "Lavender Blush Candle",
     category: "candles",
     subCategory: "luxury",
-    price: 2499,
-    discountPrice: 2199,
+    price: 699,
+    discountPrice: 499,
     rating: 4.8,
-    reviewCount: 24,
-    stock: 18,
+    reviewCount: 42,
+    stock: 20,
     isFeatured: true,
     isBestSeller: true,
     isNewArrival: true,
+    sku: "LDA23412BA",
+    badge: "Premium Handmade",
     images: [
-      "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881494602_IMG-20250917-WA0019.jpg?alt=media&token=db16946e-c81b-450e-922b-11172ad91a84",
+      "https://images.unsplash.com/photo-1509937528035-ad76254b0356?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "Sun-drenched Aegean figs mingling with crisp Mediterranean bergamot, neroli blossoms, and sea mist. Comes housed in an opulent electroplated champagne gold vessel.",
-    scents: ["Aegean Fig", "Sunlit Bergamot", "Neroli"],
+    description: "A delicate handcrafted floral candle designed with soft pastel tones and elegant glass detailing. Its gentle glow and calming charm create a cozy, dreamy ambiance perfect for self-care, relaxation, and aesthetic home décor. 🕯️💗🌿",
+    scents: ["Lavender", "White Oud", "Coffee", "Rose"],
     variants: [
-      { name: "Standard (300g)", burnTime: "65 Hours" }
+      { name: "Pastel Fluted Glass (250g)", burnTime: "55 Hours" }
     ],
     details: [
-      "Coconut-soy blend with dual crackling wooden wicks",
-      "High fragrance load for expansive room throw",
-      "Luxury metallic champagne vessel suitable for upcycling",
-      "Artisan gift box with silk ribbon"
+      "Therapeutic-grade French lavender essential oil",
+      "Pastel pink & lilac wax gradient",
+      "Soot-free clean burning",
+      "Handcrafted in New Delhi studio"
     ]
   },
   {
-    id: "candle-sculptural-pillar",
-    name: "The Aura Sculptural Ribbed Candle",
+    id: "candle-sunflower",
+    name: "Sunflower Scented Candle",
     category: "candles",
     subCategory: "decorative",
-    price: 1299,
-    discountPrice: 999,
-    rating: 4.7,
-    reviewCount: 19,
+    price: 399,
+    discountPrice: 299,
+    rating: 4.9,
+    reviewCount: 31,
     stock: 30,
     isFeatured: false,
-    isBestSeller: false,
-    isNewArrival: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    sku: "LDA87546BA",
+    badge: "Premium Handmade",
     images: [
-      "https://images.unsplash.com/photo-1608181114410-db2bf3518c8f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779715027489_1000000606.jpg?alt=media&token=72a77c37-3ad1-4e18-a77e-9b50405e6159",
+      "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "A statement piece for any curated coffee table or mantlepiece. Handcrafted with architectural fluted contours, subtle natural fragrance, and a soothing warm flicker.",
-    scents: ["Soft Cashmere", "White Linen"],
+    description: "Bring warmth and elegance to your space with the handcrafted sandalwood scented candle by Luminous Dreams. Designed in a beautiful glass container with a delicate hand-sculpted sunflower top, this candle creates a soothing and cozy ambiance for any room.",
+    scents: ["Sandalwood", "Tea Rose", "Vanilla"],
     variants: [
-      { name: "Single Arch Pillar", height: "18 cm" },
-      { name: "Double Arch Pair", height: "22 cm" }
+      { name: "Sunflower Glass (200g)", burnTime: "45 Hours" }
     ],
     details: [
-      "Architectural fluted pillar design",
-      "Pure beeswax & soy wax formulation for dripless burn",
-      "Unscented/Subtle delicate linen aroma",
-      "Protective ceramic coaster included"
+      "Intricately sculpted floral wax top",
+      "Warm Mysore Sandalwood aroma",
+      "Dripless organic soy wax",
+      "Perfect for home decor and festive gifting"
     ]
   },
   {
-    id: "candle-midnight-rose",
-    name: "Midnight Rose & Oud Gilded Candle",
+    id: "candle-spiced-serenity",
+    name: "Spiced Serenity Candle",
     category: "candles",
-    subCategory: "gift",
-    price: 2899,
-    discountPrice: 2499,
+    subCategory: "scented",
+    price: 999,
+    discountPrice: 799,
+    rating: 4.8,
+    reviewCount: 29,
+    stock: 18,
+    isFeatured: true,
+    isBestSeller: false,
+    isNewArrival: true,
+    sku: "LDA65741BA",
+    badge: "Premium Handmade",
+    images: [
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881081395_1000000678.jpg?alt=media&token=680ca55d-f4eb-4a7e-85b2-d6940076424d",
+      "https://images.unsplash.com/photo-1572726729437-3732efc7429c?auto=format&fit=crop&w=800&q=80"
+    ],
+    description: "A warm and cozy handcrafted candle infused with the comforting essence of cinnamon, clove, and star anise. Designed to create a soothing and luxurious ambiance, this candle brings a touch of calm, elegance, and festive warmth to any space. 🕯️🍂",
+    scents: ["Spice Herbs", "Sandalwood", "Black Gold"],
+    variants: [
+      { name: "Heritage Amber Jar (300g)", burnTime: "65 Hours" }
+    ],
+    details: [
+      "Infused with real whole spices (cinnamon stick & star anise)",
+      "Warm festive and autumn spice notes",
+      "Double crackling wooden wick",
+      "Velvet touch gift box included"
+    ]
+  },
+  {
+    id: "candle-soft-blush",
+    name: "Soft Blush Floral Candle",
+    category: "candles",
+    subCategory: "decorative",
+    price: 649,
+    discountPrice: 499,
+    rating: 4.7,
+    reviewCount: 22,
+    stock: 20,
+    isFeatured: false,
+    isBestSeller: false,
+    isNewArrival: false,
+    sku: "LDA31888BA",
+    badge: "Premium Handmade",
+    images: [
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779796890747_1000000675.jpg?alt=media&token=5b5b23a8-96ed-4376-9b57-ba7fbde49d48",
+      "https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?auto=format&fit=crop&w=800&q=80"
+    ],
+    description: "A soft and elegant floral candle handcrafted with delicate rose details and soothing pastel tones. Designed to bring warmth, romance, and cozy luxury to your space, it’s perfect for self-care moments, dreamy décor, and thoughtful gifting. 🕯️💕",
+    scents: ["Tea Rose", "Strawberry", "Jasmine"],
+    variants: [
+      { name: "Blush Fluted Pillar (240g)", burnTime: "50 Hours" }
+    ],
+    details: [
+      "Hand-sculpted pastel blush rosebuds",
+      "Subtle sweet tea rose and jasmine aroma",
+      "Non-toxic clean burn",
+      "Protective ceramic plate recommended"
+    ]
+  },
+  {
+    id: "candle-crimson-romance",
+    name: "Crimson Romance Candle",
+    category: "candles",
+    subCategory: "luxury",
+    price: 499,
+    discountPrice: 399,
     rating: 5.0,
-    reviewCount: 42,
-    stock: 14,
+    reviewCount: 35,
+    stock: 22,
     isFeatured: true,
     isBestSeller: true,
     isNewArrival: false,
+    sku: "LDA17332BA",
+    badge: "Premium Handmade",
     images: [
-      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1506003094589-53954a26283f?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881774447_Elegant%20Red%20Candle%20and%20Rose%20Arrangement.png?alt=media&token=de425680-2f5e-45e2-941a-f816aeadbbe8",
+      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "An intoxicating union of Damascus rose, rare Cambodian oud, pink peppercorn, and aged leather. Presented in an etched porcelain container with 24k gold trimmed rim.",
-    scents: ["Damascus Rose", "Rare Oud", "Velvet Plum"],
+    description: "A luxurious handcrafted candle designed to capture the warmth of love and elegance. With its rich crimson glow, delicate glass jar, and romantic ambiance, this candle is perfect for cozy evenings, special moments, and adding a touch of timeless beauty to your space. 🌹✨",
+    scents: ["Rose", "Tea Rose", "Vanilla", "Jasmine"],
     variants: [
-      { name: "Heritage Size (380g)", burnTime: "80 Hours" }
+      { name: "Crimson Glass (250g)", burnTime: "55 Hours" }
     ],
     details: [
-      "Hand-trimmed pure organic cotton wick",
-      "Luxury gift packaging with wax stamp seal",
-      "Slow burning botanical wax",
-      "Clean soot-free emission"
+      "Deep crimson red artisan wax",
+      "Sensual damask rose & velvety vanilla bouquet",
+      "Gold-rimmed transparent glass",
+      "Includes red silk ribbon presentation"
     ]
   },
   {
-    id: "candle-lavender-botanica",
-    name: "Botanical French Lavender Candle",
+    id: "candle-celestial-glow",
+    name: "Celestial Glow Candle",
     category: "candles",
-    subCategory: "scented",
-    price: 1499,
-    discountPrice: 1299,
-    rating: 4.6,
-    reviewCount: 15,
-    stock: 22,
+    subCategory: "decorative",
+    price: 799,
+    discountPrice: 599,
+    rating: 4.8,
+    reviewCount: 26,
+    stock: 16,
     isFeatured: false,
     isBestSeller: false,
-    isNewArrival: false,
+    isNewArrival: true,
+    sku: "LDA81432BA",
+    badge: "Premium Handmade",
     images: [
-      "https://images.unsplash.com/photo-1509937528035-ad76254b0356?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1545239351-ef35f43d514b?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881275008_Starry%20Glow%20of%20Candlelight.png?alt=media&token=c258a1e4-d2d0-4796-af10-b8788844205d",
+      "https://images.unsplash.com/photo-1608181114410-db2bf3518c8f?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "Soothe senses after dusk. Calming French Provence lavender infused with eucalyptus, chamomile blossoms, and tonka bean.",
-    scents: ["Provence Lavender", "Eucalyptus", "Tonka Bean"],
+    description: "A dreamy handcrafted candle inspired by the beauty of a starlit night. With its elegant star-pattern design and warm soothing glow, this candle creates a magical, cozy ambiance perfect for relaxation, peaceful evenings, and aesthetic home décor. 🕯️⭐💙",
+    scents: ["Ocean Breeze", "White Oud", "Coffee"],
     variants: [
-      { name: "Travel Tin (180g)", burnTime: "40 Hours" },
-      { name: "Ceramic Tumbler (320g)", burnTime: "70 Hours" }
+      { name: "Starlit Midnight Vessel (280g)", burnTime: "60 Hours" }
     ],
     details: [
-      "Infused with therapeutic-grade pure essential oils",
-      "Relaxation & sleep enhancement blend",
-      "Eco-friendly reusable ceramic cup"
+      "Star constellation translucent relief pattern",
+      "Deep blue soy wax with shimmering biodegradable mica",
+      "Relaxing ocean breeze and white oud accord",
+      "Lead-free dual cotton wicks"
     ]
   },
   {
-    id: "candle-chateau-trio",
-    name: "The Gifting Trio Luxury Candle Set",
+    id: "candle-mandala-art",
+    name: "Mandala Art Scented Candle",
     category: "candles",
     subCategory: "gift",
-    price: 3499,
-    discountPrice: 2999,
+    price: 399,
+    discountPrice: 299,
     rating: 4.9,
-    reviewCount: 31,
-    stock: 12,
+    reviewCount: 48,
+    stock: 25,
     isFeatured: true,
-    isBestSeller: false,
-    isNewArrival: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    sku: "LDA51947BA",
+    badge: "Best Seller",
     images: [
-      "https://images.unsplash.com/photo-1582880429402-23c28bc5c037?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1570823635306-250abb06d4b3?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779795000633_1000000709.jpg?alt=media&token=ffb0c7c0-bf7a-4ab0-b219-888092a09f7f",
+      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
     ],
-    description: "The ultimate gifting experience. A curated trio of our signature scents: Amber Noir, White Fig, and Midnight Rose, enclosed in a velvet-lined champagne keepsake box.",
-    scents: ["Amber Noir", "White Fig", "Midnight Rose"],
+    description: "Aesthetic floral candle crafted to fill your space with warmth, elegance, and soothing fragrance. Handcrafted in a decorated mandala ceramic vessel with rich botanical aromas. Perfect for cozy vibes and thoughtful gifting. 🕯️✨",
+    scents: ["Sandalwood", "Rose", "Ocean Breeze"],
     variants: [
-      { name: "3 x 120g Votive Set", burnTime: "30 Hours each" }
+      { name: "Mandala Vessel (180g)", burnTime: "40 Hours" }
     ],
     details: [
-      "Three distinct luxury fragrance journeys",
-      "Rigid presentation box with magnetic closure",
-      "Complimentary handwritten calligraphy gift note"
+      "Intricate hand-painted mandala ceramic jar",
+      "Re-usable as jewelry or trinket holder after burning",
+      "100% natural soy wax",
+      "Popular for Diwali, housewarming & birthday gifts"
+    ]
+  },
+  {
+    id: "candle-aromatic-set",
+    name: "Aromatic Soy Candle Set",
+    category: "candles",
+    subCategory: "gift",
+    price: 1099,
+    discountPrice: 799,
+    rating: 4.8,
+    reviewCount: 142,
+    stock: 20,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    sku: "LDA-SET-01",
+    badge: "Best Seller",
+    images: [
+      "https://images.unsplash.com/photo-1603905961596-a84f09a77d0a?w=800&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1582880429402-23c28bc5c037?auto=format&fit=crop&w=800&q=80"
+    ],
+    description: "Curated set of 3 pure botanical soy candles in bespoke frosted jars. Offers a sensory journey through fresh lavender, warm Madagascar vanilla, and exotic amber notes. The quintessential gifting choice.",
+    scents: ["French Lavender", "Madagascar Vanilla", "Warm Amber"],
+    variants: [
+      { name: "Set of 3 (3 x 120g)", burnTime: "30 Hours each" }
+    ],
+    details: [
+      "Includes 3 distinct signature fragrances",
+      "Packaged in a rigid champagne gift box with satin ribbon",
+      "Complimentary personalized greeting card",
+      "Burns for over 90 hours combined"
+    ]
+  },
+  {
+    id: "candle-wax-melts",
+    name: "Scented Wax Melt Collection",
+    category: "candles",
+    subCategory: "scented",
+    price: 599,
+    discountPrice: 449,
+    rating: 4.9,
+    reviewCount: 211,
+    stock: 35,
+    isFeatured: false,
+    isBestSeller: true,
+    isNewArrival: false,
+    sku: "LDA-MELT-04",
+    badge: "Best Seller",
+    images: [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80"
+    ],
+    description: "Handcrafted soy wax melt snap-bars infused with high fragrance load. Melt in ceramic oil burners or electric warmers to effortlessly scent large rooms with long-lasting fragrance.",
+    scents: ["Rose & Vanilla", "Citrus Bergamot", "Royal Jasmine"],
+    variants: [
+      { name: "Pack of 3 Snap-Bars (150g)" }
+    ],
+    details: [
+      "Easy break-apart snap bars",
+      "Over 100+ hours of diffusion per pack",
+      "Safe flame-free room fragrance option",
+      "Infused with dried botanical botanicals"
+    ]
+  },
+  {
+    id: "candle-bliss-hamper",
+    name: "Luxury Gift Hamper – Bliss Box",
+    category: "candles",
+    subCategory: "gift",
+    price: 1999,
+    discountPrice: 1499,
+    rating: 4.7,
+    reviewCount: 89,
+    stock: 15,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    sku: "LDA-HAMPER-02",
+    badge: "Best Seller",
+    images: [
+      "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1570823635306-250abb06d4b3?auto=format&fit=crop&w=800&q=80"
+    ],
+    description: "The ultimate gifting expression from Luminous Dreams. The Bliss Box features an artisan soy candle, botanical wax melts, ceramic burner, glass match jar with striker, and a custom gold-embossed greeting note.",
+    scents: ["Amber & Rose", "White Oud"],
+    variants: [
+      { name: "Grand Gifting Box" }
+    ],
+    details: [
+      "1x Hand-poured Soy Candle (250g)",
+      "1x Scented Wax Melt Snap Bar",
+      "1x Decorative matches in corked glass vial",
+      "Heavy champagne presentation box with wax seal"
     ]
   },
 
-  // --- HANDBAGS ---
+  // --- HANDBAGS (LIFESTYLE ACCESSORIES) ---
   {
     id: "bag-elysian-tote",
     name: "The Elysian Italian Leather Tote",
@@ -297,64 +462,6 @@ export const initialProducts = [
       "Soft velvet interior lining",
       "Fits iPhone Pro Max and makeup essentials"
     ]
-  },
-  {
-    id: "bag-venice-structured-satchel",
-    name: "The Venice Structured Satchel",
-    category: "handbags",
-    subCategory: "shoulder",
-    price: 7899,
-    discountPrice: 6699,
-    rating: 4.8,
-    reviewCount: 35,
-    stock: 12,
-    isFeatured: false,
-    isBestSeller: false,
-    isNewArrival: true,
-    images: [
-      "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
-    ],
-    description: "An architectural masterpiece. Rigid base with delicate trapezoidal contours, rolled top handles, and dual tone luxury hardware.",
-    colors: ["Rich Espresso", "Ivory Dune", "Bordeaux"],
-    variants: [
-      { name: "Classic Satchel" }
-    ],
-    details: [
-      "Structured silhouette with metal protective feet",
-      "Magnetic flap over secure zip closure",
-      "Dual rolled leather top carrying handles",
-      "Dust bag and authenticity certificate included"
-    ]
-  },
-  {
-    id: "bag-marlowe-slouchy-hobo",
-    name: "The Marlowe Slouchy Shoulder Hobo",
-    category: "handbags",
-    subCategory: "shoulder",
-    price: 6799,
-    discountPrice: 5799,
-    rating: 4.6,
-    reviewCount: 17,
-    stock: 18,
-    isFeatured: false,
-    isBestSeller: false,
-    isNewArrival: false,
-    images: [
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=800&q=80"
-    ],
-    description: "Effortlessly relaxed yet undeniably chic. The Marlowe captures the laid-back European spirit with its supple drape and comfortable wide strap.",
-    colors: ["Cream Almond", "Deep Olive", "Saddle Tan"],
-    variants: [
-      { name: "Slouchy Maxi" }
-    ],
-    details: [
-      "Ultra-soft milled vegan nappa leather",
-      "Roomy main compartment with hidden magnetic snap",
-      "Reinforced base with discreet metal feet",
-      "Internal zippered pocket and card holder"
-    ]
   }
 ];
 
@@ -365,7 +472,7 @@ export const initialCoupons = [
     discountPercent: 10,
     discountAmount: 0,
     type: "percentage",
-    minOrderAmount: 1999,
+    minOrderAmount: 999,
     isActive: true,
     expiresAt: "2027-12-31"
   },
@@ -375,7 +482,7 @@ export const initialCoupons = [
     discountPercent: 0,
     discountAmount: 500,
     type: "fixed",
-    minOrderAmount: 2999,
+    minOrderAmount: 2499,
     isActive: true,
     expiresAt: "2027-12-31"
   },
@@ -385,7 +492,7 @@ export const initialCoupons = [
     discountPercent: 20,
     discountAmount: 0,
     type: "percentage",
-    minOrderAmount: 4999,
+    minOrderAmount: 3999,
     isActive: true,
     expiresAt: "2027-12-31"
   }
@@ -396,8 +503,8 @@ export const initialCategories = [
     id: "candles",
     name: "Luxury Scented Candles",
     slug: "candles",
-    description: "Decorative, aromatic, gift and handcrafted candles infused with rare botanicals.",
-    image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
+    description: "Decorative, aromatic, gift and handcrafted soy candles infused with rare botanicals.",
+    image: "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779797028347_1000000677.jpg?alt=media&token=ff8bfa64-e02d-49cd-aa5e-65cf9e85a199",
     subCategories: ["All Candles", "Scented Candles", "Decorative Candles", "Gift Candles", "Luxury Candles"]
   },
   {
