@@ -15,12 +15,28 @@ import { useProducts } from '../context/ProductContext';
 import { fetchAllOrders } from '../firebase/orderService';
 import { fetchAllCustomers } from '../firebase/authService';
 import { formatCurrency, formatDate } from '../utils/formatters';
+import { seedAllToFirestore } from '../firebase/seedFirestore';
+import toast from 'react-hot-toast';
 
 export const AdminDashboard = () => {
-  const { products } = useProducts();
+  const { products, loadProducts } = useProducts();
   const [orders, setOrders] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
+
+  const handleSeedDatabase = async () => {
+    setSeeding(true);
+    try {
+      await seedAllToFirestore();
+      await loadProducts();
+      toast.success('🎉 Cloud Firestore successfully populated with products, coupons, and categories!');
+    } catch (err) {
+      toast.error('Seeding notice: ' + (err.message || 'Check Firestore security rules'));
+    } finally {
+      setSeeding(false);
+    }
+  };
 
   useEffect(() => {
     const loadOverviewData = async () => {
@@ -77,6 +93,16 @@ export const AdminDashboard = () => {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={handleSeedDatabase}
+            disabled={seeding}
+            className="btn-gold rounded-xl text-xs py-2.5 px-4 flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+            title="Upload initial catalog to Cloud Firestore"
+          >
+            <Sparkles size={15} />
+            <span>{seeding ? 'Populating Database...' : '✨ Seed Firestore Database'}</span>
+          </button>
+
           <Link
             to="/admin/products"
             className="btn-luxury rounded-xl text-xs py-2.5 px-4 flex items-center gap-1.5 shadow-sm"
@@ -288,3 +314,4 @@ export const AdminDashboard = () => {
     </div>
   );
 };
+
