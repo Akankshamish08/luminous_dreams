@@ -7,6 +7,7 @@ import {
   seedProductsToFirestore 
 } from '../firebase/productService';
 import toast from 'react-hot-toast';
+import { useGlobalLoader } from './LoadingContext';
 
 const ProductContext = createContext();
 
@@ -14,9 +15,11 @@ export const ProductProvider = ({ children }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   const loadProducts = async () => {
     setLoading(true);
+    startLoading('Loading collection...');
     try {
       const data = await fetchAllProducts();
       setProducts(data);
@@ -26,6 +29,7 @@ export const ProductProvider = ({ children }) => {
       setError('Failed to fetch products');
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
@@ -34,6 +38,7 @@ export const ProductProvider = ({ children }) => {
   }, []);
 
   const addProduct = async (productData) => {
+    startLoading('Adding product...');
     try {
       const created = await createProduct(productData);
       setProducts(prev => [created, ...prev]);
@@ -42,10 +47,13 @@ export const ProductProvider = ({ children }) => {
     } catch (err) {
       toast.error('Failed to create product');
       throw err;
+    } finally {
+      stopLoading();
     }
   };
 
   const editProduct = async (id, updatedFields) => {
+    startLoading('Saving changes...');
     try {
       const updated = await updateProduct(id, updatedFields);
       setProducts(prev => prev.map(p => p.id === id ? { ...p, ...updated } : p));
@@ -54,10 +62,13 @@ export const ProductProvider = ({ children }) => {
     } catch (err) {
       toast.error('Failed to update product');
       throw err;
+    } finally {
+      stopLoading();
     }
   };
 
   const removeProduct = async (id) => {
+    startLoading('Removing product...');
     try {
       await deleteProduct(id);
       setProducts(prev => prev.filter(p => p.id !== id));
@@ -66,6 +77,8 @@ export const ProductProvider = ({ children }) => {
     } catch (err) {
       toast.error('Failed to delete product');
       throw err;
+    } finally {
+      stopLoading();
     }
   };
 
@@ -107,3 +120,4 @@ export const useProducts = () => {
   }
   return context;
 };
+

@@ -22,12 +22,15 @@ import { RatingStars } from '../components/common/RatingStars';
 import { ProductCard } from '../components/common/ProductCard';
 import { formatCurrency, calculateDiscount } from '../utils/formatters';
 import { fetchReviewsForProduct, submitReview } from '../firebase/reviewService';
+import { useGlobalLoader } from '../context/LoadingContext';
+import { LuxuryLoader } from '../components/common/LuxuryLoader';
 import toast from 'react-hot-toast';
 
 export const ProductDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { getProductById, products } = useProducts();
+  const { getProductById, products, loading: productsLoading } = useProducts();
+  const { startLoading, stopLoading } = useGlobalLoader();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { user } = useAuth();
@@ -72,6 +75,10 @@ export const ProductDetailsPage = () => {
     }
   };
 
+  if (productsLoading && !product) {
+    return <LuxuryLoader mode="section" message="Loading creation..." />;
+  }
+
   if (!product) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
@@ -104,6 +111,7 @@ export const ProductDetailsPage = () => {
       return;
     }
     setSubmittingReview(true);
+    startLoading('Submitting your review...');
     try {
       const saved = await submitReview({
         productId: product.id,
@@ -121,6 +129,7 @@ export const ProductDetailsPage = () => {
       toast.error('Failed to submit review');
     } finally {
       setSubmittingReview(false);
+      stopLoading();
     }
   };
 
@@ -152,7 +161,7 @@ export const ProductDetailsPage = () => {
             
             {/* Thumbnails */}
             {images.length > 1 && (
-              <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-y-auto sm:w-20 shrink-0">
+              <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-y-auto sm:w-20 shrink-0 no-scrollbar">
                 {images.map((imgUrl, idx) => (
                   <button
                     key={idx}

@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Tag, Plus, Trash2, X, CheckCircle, AlertCircle, ToggleLeft, ToggleRight } from 'lucide-react';
 import { fetchAllCoupons, saveCoupon, deleteCoupon } from '../firebase/couponService';
 import { formatCurrency } from '../utils/formatters';
+import { useGlobalLoader } from '../context/LoadingContext';
 import toast from 'react-hot-toast';
 
 export const AdminCoupons = () => {
   const [coupons, setCoupons] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   const [newCoupon, setNewCoupon] = useState({
     code: '',
@@ -25,6 +27,7 @@ export const AdminCoupons = () => {
 
   const loadCoupons = async () => {
     setLoading(true);
+    startLoading('Loading coupons...');
     try {
       const data = await fetchAllCoupons();
       setCoupons(data);
@@ -32,10 +35,12 @@ export const AdminCoupons = () => {
       console.error(e);
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
   const handleToggleActive = async (coupon) => {
+    startLoading('Updating coupon...');
     try {
       const updated = { ...coupon, isActive: !coupon.isActive };
       await saveCoupon(updated);
@@ -43,17 +48,22 @@ export const AdminCoupons = () => {
       toast.success(`Coupon ${coupon.code} is now ${updated.isActive ? 'Active' : 'Inactive'}`);
     } catch (e) {
       toast.error('Failed to update coupon');
+    } finally {
+      stopLoading();
     }
   };
 
   const handleDelete = async (code) => {
     if (window.confirm(`Delete coupon "${code}"?`)) {
+      startLoading('Deleting coupon...');
       try {
         await deleteCoupon(code);
         setCoupons(prev => prev.filter(c => c.code !== code));
         toast.success(`Coupon ${code} removed.`);
       } catch (e) {
         toast.error('Failed to delete coupon');
+      } finally {
+        stopLoading();
       }
     }
   };
@@ -64,6 +74,7 @@ export const AdminCoupons = () => {
       toast.error('Please enter a coupon code.');
       return;
     }
+    startLoading('Creating coupon...');
     try {
       const saved = await saveCoupon({
         ...newCoupon,
@@ -94,6 +105,8 @@ export const AdminCoupons = () => {
       });
     } catch (e) {
       toast.error('Failed to create coupon');
+    } finally {
+      stopLoading();
     }
   };
 
@@ -290,3 +303,4 @@ export const AdminCoupons = () => {
     </div>
   );
 };
+

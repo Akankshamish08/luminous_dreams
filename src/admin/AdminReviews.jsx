@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Star, Trash2, Search, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { fetchAllReviews, deleteReview } from '../firebase/reviewService';
 import { RatingStars } from '../components/common/RatingStars';
+import { useGlobalLoader } from '../context/LoadingContext';
 import toast from 'react-hot-toast';
 
 export const AdminReviews = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   useEffect(() => {
     loadReviews();
@@ -15,6 +17,7 @@ export const AdminReviews = () => {
 
   const loadReviews = async () => {
     setLoading(true);
+    startLoading('Loading reviews...');
     try {
       const data = await fetchAllReviews();
       setReviews(data);
@@ -22,17 +25,21 @@ export const AdminReviews = () => {
       console.error(e);
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
   const handleDelete = async (id) => {
     if (window.confirm('Delete this customer review?')) {
+      startLoading('Removing review...');
       try {
         await deleteReview(id);
         setReviews(prev => prev.filter(r => r.id !== id));
         toast.success('Review removed.');
       } catch (e) {
         toast.error('Failed to remove review');
+      } finally {
+        stopLoading();
       }
     }
   };
@@ -76,8 +83,8 @@ export const AdminReviews = () => {
 
       {/* Reviews Table */}
       <div className="bg-white rounded-3xl border border-luxury-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto no-scrollbar">
+          <table className="w-full text-left text-xs min-w-[650px]">
             <thead>
               <tr className="bg-luxury-50/80 border-b border-luxury-200 text-luxury-500 uppercase tracking-wider text-[10px]">
                 <th className="py-4 px-6 font-semibold">Product ID</th>
@@ -139,3 +146,4 @@ export const AdminReviews = () => {
     </div>
   );
 };
+

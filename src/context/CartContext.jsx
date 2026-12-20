@@ -2,11 +2,13 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { validateCoupon } from '../firebase/couponService';
 import { useAuth } from './AuthContext';
+import { useGlobalLoader } from './LoadingContext';
 
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const { user } = useAuth();
+  const { startLoading, stopLoading } = useGlobalLoader();
   const storageKey = user ? `luminous_cart_${user.uid}` : 'luminous_cart_guest';
 
   const [cartItems, setCartItems] = useState(() => {
@@ -130,6 +132,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
     setCouponLoading(true);
+    startLoading('Applying coupon...');
     try {
       const result = await validateCoupon(code, subtotal);
       setAppliedCoupon(result);
@@ -139,6 +142,7 @@ export const CartProvider = ({ children }) => {
       setAppliedCoupon(null);
     } finally {
       setCouponLoading(false);
+      stopLoading();
     }
   };
 
@@ -177,3 +181,4 @@ export const useCart = () => {
   }
   return context;
 };
+

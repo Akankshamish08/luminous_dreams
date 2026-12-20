@@ -1,17 +1,14 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LuxuryLoader } from '../components/common/LuxuryLoader';
 
 export const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-luxury-50">
-        <p className="font-serif text-lg text-luxury-700 animate-pulse">Verifying credentials...</p>
-      </div>
-    );
+    return <LuxuryLoader mode="fullScreen" message="Verifying credentials..." />;
   }
 
   if (!user) {
@@ -20,3 +17,4 @@ export const ProtectedRoute = ({ children }) => {
 
   return children;
 };
+

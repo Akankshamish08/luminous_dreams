@@ -39,3 +39,4 @@ export const RatingStars = ({ rating = 5, reviewCount, size = 16, showNumber = t
     </div>
   );
 };
+

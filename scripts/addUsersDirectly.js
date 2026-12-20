@@ -123,3 +123,4 @@ addUsers().catch(err => {
   console.error('Fatal error adding users:', err);
   process.exit(1);
 });
+

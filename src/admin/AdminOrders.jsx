@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { fetchAllOrders, updateOrderStatus } from '../firebase/orderService';
 import { formatCurrency, formatDate } from '../utils/formatters';
+import { useGlobalLoader } from '../context/LoadingContext';
 import toast from 'react-hot-toast';
 
 export const AdminOrders = () => {
@@ -22,6 +23,7 @@ export const AdminOrders = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   useEffect(() => {
     loadOrders();
@@ -29,6 +31,7 @@ export const AdminOrders = () => {
 
   const loadOrders = async () => {
     setLoading(true);
+    startLoading('Loading orders...');
     try {
       const data = await fetchAllOrders();
       setOrders(data);
@@ -36,10 +39,12 @@ export const AdminOrders = () => {
       console.error(e);
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
   const handleStatusChange = async (orderId, newStatus) => {
+    startLoading('Updating order status...');
     try {
       await updateOrderStatus(orderId, newStatus);
       setOrders(prev => prev.map(o => o.id === orderId ? { ...o, orderStatus: newStatus } : o));
@@ -49,6 +54,8 @@ export const AdminOrders = () => {
       toast.success(`Order #${orderId} marked as ${newStatus}`);
     } catch (e) {
       toast.error('Failed to update status');
+    } finally {
+      stopLoading();
     }
   };
 
@@ -102,7 +109,7 @@ export const AdminOrders = () => {
       <div className="bg-white rounded-2xl p-4 border border-luxury-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         
         {/* Status Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
           {['all', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'].map((st) => (
             <button
               key={st}
@@ -134,8 +141,8 @@ export const AdminOrders = () => {
 
       {/* Orders Table */}
       <div className="bg-white rounded-3xl border border-luxury-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto no-scrollbar">
+          <table className="w-full text-left text-xs min-w-[700px]">
             <thead>
               <tr className="bg-luxury-50/80 border-b border-luxury-200 text-luxury-500 uppercase tracking-wider text-[10px]">
                 <th className="py-4 px-6 font-semibold">Order</th>
@@ -323,3 +330,4 @@ export const AdminOrders = () => {
     </div>
   );
 };
+

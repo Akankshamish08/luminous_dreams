@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ADMIN_EMAILS } from '../firebase/authService';
 
 export const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -15,29 +16,37 @@ export const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login(email, password);
-      navigate(from, { replace: true });
+      const loggedUser = await login(email, password);
+      const isUserAdmin = Boolean(
+        loggedUser?.role === 'admin' ||
+        ADMIN_EMAILS.includes(loggedUser?.email?.toLowerCase())
+      );
+      if (isUserAdmin && from === '/') {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
     } catch (err) {
       // toast is triggered inside login
     }
   };
 
-  const fillQuickDemo = (type) => {
-    if (type === 'admin') {
-      setEmail('admin@luminousdreams.com');
-      setPassword('Admin@Luminous2026');
-    } else {
-      setEmail('customer@lifestyle.com');
-      setPassword('Customer@2026');
-    }
+  const fillQuickAdmin = (adminEmail, adminPassword) => {
+    setEmail(adminEmail);
+    setPassword(adminPassword);
+  };
+
+  const fillQuickCustomer = () => {
+    setEmail('customer@lifestyle.com');
+    setPassword('Customer@2026');
   };
 
   return (
     <div className="bg-luxury-50/50 min-h-screen py-16 sm:py-24 flex items-center justify-center animate-fade-in px-4">
       <div className="w-full max-w-md bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-luxury-200">
-        
+
         {/* Brand Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <Link to="/" className="inline-block mb-3">
             <span className="font-serif text-3xl text-luxury-950 font-normal">
               Luminous Dreams
@@ -47,29 +56,56 @@ export const LoginPage = () => {
             Welcome Back
           </h2>
           <p className="text-xs text-luxury-500 font-light mt-1">
-            Sign in to access your wishlist, saved addresses & orders
+            Sign in to access the Admin Dashboard, wishlist & orders
           </p>
         </div>
 
-        {/* Demo Fast Login Buttons for Quick Reviewing */}
-        <div className="mb-6 p-3 rounded-2xl bg-luxury-50 border border-luxury-200 text-center">
-          <p className="text-[10px] uppercase tracking-wider font-semibold text-luxury-600 mb-2">
-            One-Click Demo Credentials
-          </p>
-          <div className="grid grid-cols-2 gap-2">
+        {/* Static Admin Quick Access Card */}
+        <div className="mb-6 p-4 rounded-2xl bg-luxury-50 border border-luxury-200/90 text-center">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-wider font-semibold text-luxury-900 mb-2.5">
+            <ShieldCheck size={15} className="text-luxury-600" />
+            <span>Authorized Admin Credentials</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 mb-2.5">
             <button
               type="button"
-              onClick={() => fillQuickDemo('customer')}
-              className="py-1.5 px-2 bg-white rounded-xl border border-luxury-200 text-[11px] font-medium text-luxury-800 hover:bg-luxury-100"
+              onClick={() => fillQuickAdmin('abhishek@gmail.com', '12345678')}
+              className="py-2.5 px-3 bg-luxury-900 text-luxury-50 rounded-xl text-left hover:bg-luxury-800 transition-all shadow-sm border border-luxury-800 group"
             >
-              Demo Customer
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-white">Abhishek</span>
+                <span className="text-[9px] bg-luxury-700 text-luxury-200 px-1.5 py-0.5 rounded-full">Admin</span>
+              </div>
+              <span className="text-[10px] text-luxury-300 font-mono block truncate mt-0.5">
+                abhishek@gmail.com
+              </span>
             </button>
+
             <button
               type="button"
-              onClick={() => fillQuickDemo('admin')}
-              className="py-1.5 px-2 bg-luxury-900 text-luxury-50 rounded-xl text-[11px] font-medium hover:bg-luxury-800"
+              onClick={() => fillQuickAdmin('bhawna@gmail.com', '12345678')}
+              className="py-2.5 px-3 bg-luxury-900 text-luxury-50 rounded-xl text-left hover:bg-luxury-800 transition-all shadow-sm border border-luxury-800 group"
             >
-              Demo Admin Portal
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-white">Bhawna</span>
+                <span className="text-[9px] bg-luxury-700 text-luxury-200 px-1.5 py-0.5 rounded-full">Admin</span>
+              </div>
+              <span className="text-[10px] text-luxury-300 font-mono block truncate mt-0.5">
+                bhawna@gmail.com
+              </span>
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-luxury-200/70 text-[11px] text-luxury-600 px-1">
+            <span>Password: <strong className="font-mono text-luxury-950 font-semibold">12345678</strong></span>
+            <button
+              type="button"
+              onClick={fillQuickCustomer}
+              className="text-luxury-700 hover:text-luxury-950 font-medium underline underline-offset-2 flex items-center gap-1"
+            >
+              <UserCheck size={12} />
+              <span>Customer Demo</span>
             </button>
           </div>
         </div>
@@ -125,13 +161,23 @@ export const LoginPage = () => {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-luxury-100 text-center">
+        <div className="mt-8 pt-6 border-t border-luxury-100 text-center space-y-3">
           <p className="text-xs text-luxury-600">
             Don't have an account yet?{' '}
             <Link to="/register" className="font-semibold text-luxury-900 hover:underline">
               Create an account
             </Link>
           </p>
+
+          <div className="pt-2">
+            <Link
+              to="/admin/login"
+              className="inline-flex items-center gap-1.5 text-xs text-luxury-700 hover:text-luxury-950 font-medium py-1.5 px-3.5 rounded-full bg-luxury-100 hover:bg-luxury-200 transition-colors"
+            >
+              <ShieldCheck size={13} className="text-luxury-600" />
+              <span>Dedicated Admin Panel Portal Page →</span>
+            </Link>
+          </div>
         </div>
 
       </div>

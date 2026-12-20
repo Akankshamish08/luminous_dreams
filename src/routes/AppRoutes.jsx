@@ -32,6 +32,7 @@ import { AdminOrders } from '../admin/AdminOrders';
 import { AdminCustomers } from '../admin/AdminCustomers';
 import { AdminReviews } from '../admin/AdminReviews';
 import { AdminCoupons } from '../admin/AdminCoupons';
+import { AdminLoginPage } from '../admin/AdminLoginPage';
 
 // Guards
 import { ProtectedRoute } from './ProtectedRoute';
@@ -96,6 +97,10 @@ export const AppRoutes = () => {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
+      {/* Dedicated Standalone Admin Authentication Routes */}
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin-login" element={<AdminLoginPage />} />
+
       {/* Admin Panel Routes */}
       <Route
         path="/admin"
@@ -115,3 +120,4 @@ export const AppRoutes = () => {
     </Routes>
   );
 };
+

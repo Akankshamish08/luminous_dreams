@@ -3,15 +3,18 @@ import { Users, Search, Mail, Phone, MapPin, Package, ShieldCheck } from 'lucide
 import { fetchAllCustomers } from '../firebase/authService';
 import { fetchAllOrders } from '../firebase/orderService';
 import { formatCurrency, formatDate } from '../utils/formatters';
+import { useGlobalLoader } from '../context/LoadingContext';
 
 export const AdminCustomers = () => {
   const [customers, setCustomers] = useState([]);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   useEffect(() => {
     const load = async () => {
+      startLoading('Loading customers...');
       try {
         const [usersData, ordersData] = await Promise.all([
           fetchAllCustomers(),
@@ -23,6 +26,7 @@ export const AdminCustomers = () => {
         console.error(e);
       } finally {
         setLoading(false);
+        stopLoading();
       }
     };
     load();
@@ -141,3 +145,4 @@ export const AdminCustomers = () => {
     </div>
   );
 };
+

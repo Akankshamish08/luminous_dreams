@@ -16,10 +16,14 @@ import { fetchAllOrders } from '../firebase/orderService';
 import { fetchAllCustomers } from '../firebase/authService';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { seedAllToFirestore } from '../firebase/seedFirestore';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalLoader } from '../context/LoadingContext';
 import toast from 'react-hot-toast';
 
 export const AdminDashboard = () => {
+  const { user } = useAuth();
   const { products, loadProducts } = useProducts();
+  const { startLoading, stopLoading } = useGlobalLoader();
   const [orders, setOrders] = useState([]);
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +31,7 @@ export const AdminDashboard = () => {
 
   const handleSeedDatabase = async () => {
     setSeeding(true);
+    startLoading('Syncing database...');
     try {
       await seedAllToFirestore();
       await loadProducts();
@@ -35,11 +40,13 @@ export const AdminDashboard = () => {
       toast.error('Seeding notice: ' + (err.message || 'Check Firestore security rules'));
     } finally {
       setSeeding(false);
+      stopLoading();
     }
   };
 
   useEffect(() => {
     const loadOverviewData = async () => {
+      startLoading('Loading dashboard overview...');
       try {
         const [ordersData, customersData] = await Promise.all([
           fetchAllOrders(),
@@ -51,6 +58,7 @@ export const AdminDashboard = () => {
         console.error(err);
       } finally {
         setLoading(false);
+        stopLoading();
       }
     };
     loadOverviewData();
@@ -85,7 +93,7 @@ export const AdminDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-luxury-200">
         <div>
           <span className="text-xs uppercase tracking-[0.25em] font-semibold text-luxury-500 block mb-1">
-            Executive Summary
+            Welcome back, {user?.displayName || 'Administrator'} • Executive Atelier
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl text-luxury-950 font-normal">
             Boutique Overview

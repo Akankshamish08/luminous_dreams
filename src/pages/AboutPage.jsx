@@ -31,7 +31,7 @@ export const AboutPage = () => {
               Where Fire Meets Form
             </h2>
             <p>
-              In an age of fleeting mass-production, Luminous Dreams returns to the deliberate, reverent pace of true artisanship. We believe that an evocative scent can resurrect forgotten memories, soften the tension of a hectic day, and sanctify your living space.
+              Founded with heart and passion in India by <strong className="font-medium text-luxury-900">Bhawna &amp; Abhishek</strong>, Luminous Dreams returns to the deliberate, reverent pace of true artisanship. We believe that an evocative scent can resurrect forgotten memories, soften the tension of a hectic day, and sanctify your living space.
             </p>
             <p>
               Simultaneously, we craft leather handbags that honor the elegance of classic European silhouettes while accommodating the fluid requirements of modern living. Every seam, burnished edge, and metal fastener is deliberate.
@@ -101,11 +101,11 @@ export const AboutPage = () => {
           <p className="text-sm text-luxury-600 font-light">
             Explore our curated collections of luxury candles and handbags crafted for life's most cherished moments.
           </p>
-          <div className="flex justify-center gap-4">
-            <Link to="/candles" className="btn-luxury rounded-xl">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link to="/candles" className="btn-luxury rounded-xl justify-center">
               Explore Candles
             </Link>
-            <Link to="/handbags" className="btn-luxury-outline rounded-xl bg-white">
+            <Link to="/handbags" className="btn-luxury-outline rounded-xl bg-white justify-center">
               Shop Handbags
             </Link>
           </div>
@@ -115,3 +115,4 @@ export const AboutPage = () => {
     </div>
   );
 };
+

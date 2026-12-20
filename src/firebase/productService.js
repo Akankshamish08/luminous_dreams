@@ -147,3 +147,4 @@ export const seedProductsToFirestore = async () => {
     return false;
   }
 };
+

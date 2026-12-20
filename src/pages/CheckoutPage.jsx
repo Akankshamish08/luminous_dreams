@@ -16,11 +16,13 @@ import { useAuth } from '../context/AuthContext';
 import { createOrder } from '../firebase/orderService';
 import { initiateRazorpayPayment } from '../utils/razorpayMock';
 import { formatCurrency } from '../utils/formatters';
+import { useGlobalLoader } from '../context/LoadingContext';
 import toast from 'react-hot-toast';
 
 export const CheckoutPage = () => {
   const { cartItems, subtotal, shippingCharges, appliedCoupon, discountAmount, finalTotal, clearCart } = useCart();
   const { user, addAddress } = useAuth();
+  const { startLoading, stopLoading } = useGlobalLoader();
   const navigate = useNavigate();
 
   // If cart is empty, redirect
@@ -144,14 +146,19 @@ export const CheckoutPage = () => {
           customerEmail: formData.email,
           customerPhone: formData.phone,
           onSuccess: async (paymentDetails) => {
-            const finalOrder = await createOrder({
-              ...orderPayload,
-              paymentId: paymentDetails.paymentId,
-              paymentDetails
-            });
-            clearCart();
-            toast.success('Payment verified successfully!');
-            navigate(`/order-confirmation/${finalOrder.id}`, { state: { order: finalOrder } });
+            startLoading('Confirming your order...');
+            try {
+              const finalOrder = await createOrder({
+                ...orderPayload,
+                paymentId: paymentDetails.paymentId,
+                paymentDetails
+              });
+              clearCart();
+              toast.success('Payment verified successfully!');
+              navigate(`/order-confirmation/${finalOrder.id}`, { state: { order: finalOrder } });
+            } finally {
+              stopLoading();
+            }
           },
           onFailure: (err) => {
             toast.error(err.message || 'Payment was declined or cancelled.');
@@ -160,10 +167,15 @@ export const CheckoutPage = () => {
         });
       } else {
         // Cash on Delivery
-        const finalOrder = await createOrder(orderPayload);
-        clearCart();
-        toast.success('Order placed successfully via Cash on Delivery!');
-        navigate(`/order-confirmation/${finalOrder.id}`, { state: { order: finalOrder } });
+        startLoading('Placing your order...');
+        try {
+          const finalOrder = await createOrder(orderPayload);
+          clearCart();
+          toast.success('Order placed successfully via Cash on Delivery!');
+          navigate(`/order-confirmation/${finalOrder.id}`, { state: { order: finalOrder } });
+        } finally {
+          stopLoading();
+        }
       }
     } catch (error) {
       console.error(error);

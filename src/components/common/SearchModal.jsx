@@ -155,3 +155,4 @@ export const SearchModal = ({ isOpen, onClose }) => {
     </div>
   );
 };
+

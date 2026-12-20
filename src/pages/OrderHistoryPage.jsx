@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { fetchOrdersByCustomer } from '../firebase/orderService';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { EmptyState } from '../components/common/EmptyState';
+import { LuxuryLoader } from '../components/common/LuxuryLoader';
 
 export const OrderHistoryPage = () => {
   const { user } = useAuth();
@@ -44,11 +45,7 @@ export const OrderHistoryPage = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <p className="font-serif text-lg text-luxury-700 animate-pulse">Loading your order history...</p>
-      </div>
-    );
+    return <LuxuryLoader mode="section" message="Loading your order history..." />;
   }
 
   if (orders.length === 0) {

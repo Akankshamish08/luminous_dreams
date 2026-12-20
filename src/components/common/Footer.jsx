@@ -87,22 +87,23 @@ export const Footer = () => {
             </p>
             <div className="flex items-center space-x-3 pt-2">
               <a 
-                href="https://instagram.com" 
+                href="https://www.instagram.com/luminousdreams_._" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="w-9 h-9 rounded-full bg-luxury-900 hover:bg-luxury-800 text-luxury-300 hover:text-luxury-100 flex items-center justify-center transition-colors"
-                aria-label="Instagram"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-luxury-900 hover:bg-luxury-800 text-luxury-300 hover:text-luxury-100 transition-colors text-xs font-sans group"
+                aria-label="Instagram @luminousdreams_._"
               >
-                <Instagram size={17} />
+                <Instagram size={15} className="group-hover:text-pink-400 transition-colors" />
+                <span>@luminousdreams_._</span>
               </a>
               <a 
                 href="https://facebook.com" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="w-9 h-9 rounded-full bg-luxury-900 hover:bg-luxury-800 text-luxury-300 hover:text-luxury-100 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-luxury-900 hover:bg-luxury-800 text-luxury-300 hover:text-luxury-100 flex items-center justify-center transition-colors"
                 aria-label="Facebook"
               >
-                <Facebook size={17} />
+                <Facebook size={15} />
               </a>
             </div>
           </div>
@@ -161,6 +162,9 @@ export const Footer = () => {
               <li>
                 <Link to="/contact" className="hover:text-luxury-100 transition-colors">Contact Concierge</Link>
               </li>
+              <li>
+                <Link to="/admin" className="hover:text-luxury-100 transition-colors text-luxury-400">Admin Portal</Link>
+              </li>
             </ul>
           </div>
 
@@ -206,9 +210,19 @@ export const Footer = () => {
 
         </div>
 
-        {/* Bottom Copyright & Security */}
-        <div className="pt-8 border-t border-luxury-900 flex flex-col sm:flex-row items-center justify-between text-xs text-luxury-400 gap-4">
-          <p>© {new Date().getFullYear()} Luminous Dreams. All rights reserved. Handcrafted with devotion.</p>
+        {/* Bottom Copyright, Founders Credit & Security */}
+        <div className="pt-8 border-t border-luxury-900 flex flex-col md:flex-row items-center justify-between text-xs text-luxury-400 gap-4 text-center md:text-left">
+          <p>© {new Date().getFullYear()} Luminous Dreams. All rights reserved.</p>
+
+          <p className="inline-flex items-center justify-center gap-1.5 text-xs text-luxury-300">
+            <span className="text-rose-500 text-sm">❤️</span>
+            <span>Crafted with Love by</span>
+            <span className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+              Bhawna &amp; Abhishek
+            </span>
+            <span>in India 🇮🇳</span>
+          </p>
+
           <div className="flex items-center space-x-6 text-luxury-400">
             <span className="flex items-center gap-1.5 text-[11px]">
               <ShieldCheck size={14} className="text-luxury-500" />
@@ -221,3 +235,4 @@ export const Footer = () => {
     </footer>
   );
 };
+

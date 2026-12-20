@@ -8,6 +8,7 @@ import {
   ADMIN_EMAILS
 } from '../firebase/authService';
 import toast from 'react-hot-toast';
+import { useGlobalLoader } from './LoadingContext';
 
 const AuthContext = createContext();
 
@@ -17,6 +18,7 @@ export const AuthProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : null;
   });
   const [loading, setLoading] = useState(false);
+  const { startLoading, stopLoading } = useGlobalLoader();
 
   const isAdmin = Boolean(
     user && (
@@ -27,6 +29,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     setLoading(true);
+    startLoading('Signing in...');
     try {
       const loggedUser = await loginUser(email, password);
       setUser(loggedUser);
@@ -37,11 +40,13 @@ export const AuthProvider = ({ children }) => {
       throw err;
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
   const register = async (email, password, displayName, phone) => {
     setLoading(true);
+    startLoading('Creating your account...');
     try {
       const newUser = await registerUser(email, password, displayName, phone);
       setUser(newUser);
@@ -52,31 +57,39 @@ export const AuthProvider = ({ children }) => {
       throw err;
     } finally {
       setLoading(false);
+      stopLoading();
     }
   };
 
   const logout = async () => {
+    startLoading('Signing out...');
     try {
       await logoutUser();
       setUser(null);
       toast.success('Successfully logged out.');
     } catch (err) {
       toast.error('Logout error.');
+    } finally {
+      stopLoading();
     }
   };
 
   const resetPassword = async (email) => {
+    startLoading('Sending reset link...');
     try {
       await sendResetPassword(email);
       toast.success('Password reset instructions sent to your email.');
     } catch (err) {
       toast.error(err.message || 'Unable to send password reset email.');
       throw err;
+    } finally {
+      stopLoading();
     }
   };
 
   const updateProfile = async (updatedFields) => {
     if (!user) return;
+    startLoading('Updating profile...');
     try {
       const updated = await updateUserProfileData(user.uid, updatedFields);
       setUser(prev => ({ ...prev, ...updated }));
@@ -85,6 +98,8 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       toast.error('Failed to update profile.');
       throw err;
+    } finally {
+      stopLoading();
     }
   };
 
@@ -146,3 +161,4 @@ export const useAuth = () => {
   }
   return context;
 };
+

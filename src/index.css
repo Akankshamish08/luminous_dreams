@@ -20,6 +20,7 @@
 /* Custom luxury scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #FDFBF7;
@@ -32,14 +33,244 @@
   background: #B89260;
 }
 
+/* Hide scrollbar utility for clean pill navigation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Custom animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.6deg); }
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+  33% { transform: translate(22px, -18px) scale(1.06); opacity: 0.9; }
+  66% { transform: translate(-14px, 14px) scale(0.96); opacity: 0.7; }
+}
+
+@keyframes kenBurns {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes expandRule {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 96, 0.25); }
+  50% { box-shadow: 0 0 28px 6px rgba(212, 175, 55, 0.22); }
+}
+
+@keyframes heroImageSettle {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .animate-fade-in {
   animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-scale {
+  opacity: 0;
+  animation: fadeInScale 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-image {
+  animation: heroImageSettle 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 6.5s ease-in-out 0.8s infinite;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 14s ease-in-out infinite;
+}
+
+.animate-orb-drift-slow {
+  animation: orbDrift 18s ease-in-out 2s infinite reverse;
+}
+
+.animate-ken-burns {
+  animation: kenBurns 22s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.5s ease-in-out infinite;
+}
+
+/* Shimmer highlight overlay for luxury cards/buttons */
+.luxury-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.luxury-shimmer:hover::after {
+  animation: shimmerSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll-triggered reveal transitions */
+.reveal-base {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade-up { transform: translateY(32px); }
+.reveal-fade-down { transform: translateY(-24px); }
+.reveal-fade-left { transform: translateX(36px); }
+.reveal-fade-right { transform: translateX(-36px); }
+.reveal-zoom-in { transform: scale(0.94); }
+.reveal-fade { transform: none; }
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animated decorative gold divider line */
+.gold-rule {
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.6s ease 0.2s;
+}
+
+.reveal-visible .gold-rule,
+.gold-rule.is-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Tab switch grid item animation */
+@keyframes tabItemIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-tab-in {
+  opacity: 0;
+  animation: tabItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Global luxury loader animations */
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes loaderProgress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-loader-spin {
+  animation: loaderSpin 1.4s linear infinite;
+}
+
+.animate-loader-spin-reverse {
+  animation: loaderSpinReverse 2.2s linear infinite;
+}
+
+.animate-loader-progress {
+  animation: loaderProgress 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-hero-up,
+  .animate-hero-scale,
+  .animate-hero-image,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-orb-drift,
+  .animate-orb-drift-slow,
+  .animate-ken-burns,
+  .animate-glow-pulse,
+  .animate-tab-in,
+  .animate-loader-spin,
+  .animate-loader-spin-reverse,
+  .animate-loader-progress {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-base,
+  .gold-rule {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .luxury-shimmer:hover::after {
+    animation: none !important;
+  }
 }
 
 /* Luxury button styling */
@@ -54,3 +285,4 @@
 .btn-gold {
   @apply inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-medium tracking-widest uppercase transition-all duration-300 bg-luxury-500 text-white hover:bg-luxury-600 hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-luxury-400;
 }
+

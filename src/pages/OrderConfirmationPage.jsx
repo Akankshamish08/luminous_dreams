@@ -3,6 +3,7 @@ import { useParams, useLocation, Link } from 'react-router-dom';
 import { CheckCircle2, Package, Truck, ArrowRight, Mail, Sparkles, MapPin } from 'lucide-react';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { fetchAllOrders } from '../firebase/orderService';
+import { LuxuryLoader } from '../components/common/LuxuryLoader';
 
 export const OrderConfirmationPage = () => {
   const { orderId } = useParams();
@@ -22,11 +23,7 @@ export const OrderConfirmationPage = () => {
   }, [orderId, order]);
 
   if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <p className="font-serif text-lg text-luxury-700 animate-pulse">Retrieving your order details...</p>
-      </div>
-    );
+    return <LuxuryLoader mode="section" message="Retrieving your order details..." />;
   }
 
   if (!order) {

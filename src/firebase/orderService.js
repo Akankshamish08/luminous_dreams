@@ -204,3 +204,4 @@ export const triggerOrderConfirmationEmail = (order) => {
   console.log(`[Order Summary] ID: ${order.id}, Total: ₹${order.pricing?.total}, Items: ${order.items?.length}`);
   // In production, this can invoke a Firebase Cloud Function with SendGrid/Nodemailer/Resend
 };
+

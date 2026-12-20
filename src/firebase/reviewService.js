@@ -80,9 +80,7 @@ export const fetchAllReviews = async () => {
   if (isFirebaseConnected && db) {
     try {
       const snap = await getDocs(collection(db, 'reviews'));
-      if (!snap.empty) {
-        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      }
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
     } catch (e) {
       console.warn('Error fetching all reviews:', e);
     }
@@ -126,3 +124,4 @@ export const deleteReview = async (reviewId) => {
   saveStoredReviews(filtered);
   return true;
 };
+

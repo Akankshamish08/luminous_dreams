@@ -16,8 +16,7 @@ export const initialProducts = [
     sku: "LDA98112BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779797028347_1000000677.jpg?alt=media&token=ff8bfa64-e02d-49cd-aa5e-65cf9e85a199",
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779797028347_1000000677.jpg?alt=media&token=ff8bfa64-e02d-49cd-aa5e-65cf9e85a199"
     ],
     description: "Handcrafted rose petal candles made to create a warm, calming, and romantic ambiance. Infused with soft floral charm and a soothing glow, these candles are perfect for cozy evenings, self-care moments, elegant décor, or thoughtful gifting. 🌹🕯️✨",
     scents: ["Rose", "White Oud", "Vanilla"],
@@ -48,11 +47,10 @@ export const initialProducts = [
     sku: "LDA23412BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881494602_IMG-20250917-WA0019.jpg?alt=media&token=db16946e-c81b-450e-922b-11172ad91a84",
-      "https://images.unsplash.com/photo-1509937528035-ad76254b0356?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881494602_IMG-20250917-WA0019.jpg?alt=media&token=db16946e-c81b-450e-922b-11172ad91a84"
     ],
     description: "A delicate handcrafted floral candle designed with soft pastel tones and elegant glass detailing. Its gentle glow and calming charm create a cozy, dreamy ambiance perfect for self-care, relaxation, and aesthetic home décor. 🕯️💗🌿",
-    scents: ["Lavender", "White Oud", "Coffee", "Rose"],
+    scents: ["Lavender", "White Oud", "Vanilla Orchid", "Rose"],
     variants: [
       { name: "Pastel Fluted Glass (250g)", burnTime: "55 Hours" }
     ],
@@ -79,8 +77,7 @@ export const initialProducts = [
     sku: "LDA87546BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779715027489_1000000606.jpg?alt=media&token=72a77c37-3ad1-4e18-a77e-9b50405e6159",
-      "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80"
+      "/products/sunflower-candle.jpg"
     ],
     description: "Bring warmth and elegance to your space with the handcrafted sandalwood scented candle by Luminous Dreams. Designed in a beautiful glass container with a delicate hand-sculpted sunflower top, this candle creates a soothing and cozy ambiance for any room.",
     scents: ["Sandalwood", "Tea Rose", "Vanilla"],
@@ -110,8 +107,7 @@ export const initialProducts = [
     sku: "LDA65741BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881081395_1000000678.jpg?alt=media&token=680ca55d-f4eb-4a7e-85b2-d6940076424d",
-      "https://images.unsplash.com/photo-1572726729437-3732efc7429c?auto=format&fit=crop&w=800&q=80"
+      "/products/spiced-serenity.jpg"
     ],
     description: "A warm and cozy handcrafted candle infused with the comforting essence of cinnamon, clove, and star anise. Designed to create a soothing and luxurious ambiance, this candle brings a touch of calm, elegance, and festive warmth to any space. 🕯️🍂",
     scents: ["Spice Herbs", "Sandalwood", "Black Gold"],
@@ -141,8 +137,7 @@ export const initialProducts = [
     sku: "LDA31888BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779796890747_1000000675.jpg?alt=media&token=5b5b23a8-96ed-4376-9b57-ba7fbde49d48",
-      "https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779796890747_1000000675.jpg?alt=media&token=5b5b23a8-96ed-4376-9b57-ba7fbde49d48"
     ],
     description: "A soft and elegant floral candle handcrafted with delicate rose details and soothing pastel tones. Designed to bring warmth, romance, and cozy luxury to your space, it’s perfect for self-care moments, dreamy décor, and thoughtful gifting. 🕯️💕",
     scents: ["Tea Rose", "Strawberry", "Jasmine"],
@@ -172,8 +167,7 @@ export const initialProducts = [
     sku: "LDA17332BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881774447_Elegant%20Red%20Candle%20and%20Rose%20Arrangement.png?alt=media&token=de425680-2f5e-45e2-941a-f816aeadbbe8",
-      "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881774447_Elegant%20Red%20Candle%20and%20Rose%20Arrangement.png?alt=media&token=de425680-2f5e-45e2-941a-f816aeadbbe8"
     ],
     description: "A luxurious handcrafted candle designed to capture the warmth of love and elegance. With its rich crimson glow, delicate glass jar, and romantic ambiance, this candle is perfect for cozy evenings, special moments, and adding a touch of timeless beauty to your space. 🌹✨",
     scents: ["Rose", "Tea Rose", "Vanilla", "Jasmine"],
@@ -203,11 +197,10 @@ export const initialProducts = [
     sku: "LDA81432BA",
     badge: "Premium Handmade",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881275008_Starry%20Glow%20of%20Candlelight.png?alt=media&token=c258a1e4-d2d0-4796-af10-b8788844205d",
-      "https://images.unsplash.com/photo-1608181114410-db2bf3518c8f?auto=format&fit=crop&w=800&q=80"
+      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779881275008_Starry%20Glow%20of%20Candlelight.png?alt=media&token=c258a1e4-d2d0-4796-af10-b8788844205d"
     ],
     description: "A dreamy handcrafted candle inspired by the beauty of a starlit night. With its elegant star-pattern design and warm soothing glow, this candle creates a magical, cozy ambiance perfect for relaxation, peaceful evenings, and aesthetic home décor. 🕯️⭐💙",
-    scents: ["Ocean Breeze", "White Oud", "Coffee"],
+    scents: ["Ocean Breeze", "White Oud", "Amber Driftwood"],
     variants: [
       { name: "Starlit Midnight Vessel (280g)", burnTime: "60 Hours" }
     ],
@@ -234,8 +227,7 @@ export const initialProducts = [
     sku: "LDA51947BA",
     badge: "Best Seller",
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/luminous-dreams.firebasestorage.app/o/products%2F1779795000633_1000000709.jpg?alt=media&token=ffb0c7c0-bf7a-4ab0-b219-888092a09f7f",
-      "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80"
+      "/products/mandala-art-candle.jpg"
     ],
     description: "Aesthetic floral candle crafted to fill your space with warmth, elegance, and soothing fragrance. Handcrafted in a decorated mandala ceramic vessel with rich botanical aromas. Perfect for cozy vibes and thoughtful gifting. 🕯️✨",
     scents: ["Sandalwood", "Rose", "Ocean Breeze"],
@@ -265,8 +257,7 @@ export const initialProducts = [
     sku: "LDA-SET-01",
     badge: "Best Seller",
     images: [
-      "https://images.unsplash.com/photo-1603905961596-a84f09a77d0a?w=800&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1582880429402-23c28bc5c037?auto=format&fit=crop&w=800&q=80"
+      "/products/rose-petal-set.jpg"
     ],
     description: "Curated set of 3 pure botanical soy candles in bespoke frosted jars. Offers a sensory journey through fresh lavender, warm Madagascar vanilla, and exotic amber notes. The quintessential gifting choice.",
     scents: ["French Lavender", "Madagascar Vanilla", "Warm Amber"],
@@ -296,7 +287,6 @@ export const initialProducts = [
     sku: "LDA-MELT-04",
     badge: "Best Seller",
     images: [
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80"
     ],
     description: "Handcrafted soy wax melt snap-bars infused with high fragrance load. Melt in ceramic oil burners or electric warmers to effortlessly scent large rooms with long-lasting fragrance.",
@@ -327,8 +317,7 @@ export const initialProducts = [
     sku: "LDA-HAMPER-02",
     badge: "Best Seller",
     images: [
-      "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1570823635306-250abb06d4b3?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=800&q=80"
     ],
     description: "The ultimate gifting expression from Luminous Dreams. The Bliss Box features an artisan soy candle, botanical wax melts, ceramic burner, glass match jar with striker, and a custom gold-embossed greeting note.",
     scents: ["Amber & Rose", "White Oud"],

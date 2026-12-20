@@ -98,7 +98,7 @@ export const AdminProducts = () => {
       <div className="bg-white rounded-2xl p-4 border border-luxury-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
           <button
             onClick={() => setSelectedCategory('all')}
             className={`text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-xl transition-all ${
@@ -147,8 +147,8 @@ export const AdminProducts = () => {
 
       {/* Products Table */}
       <div className="bg-white rounded-3xl border border-luxury-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto no-scrollbar">
+          <table className="w-full text-left text-xs min-w-[650px]">
             <thead>
               <tr className="bg-luxury-50/80 border-b border-luxury-200 text-luxury-500 uppercase tracking-wider text-[10px]">
                 <th className="py-4 px-6 font-semibold">Product</th>
@@ -277,3 +277,4 @@ export const AdminProducts = () => {
     </div>
   );
 };
+

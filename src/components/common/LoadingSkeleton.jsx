@@ -23,3 +23,4 @@ export const ProductGridSkeleton = ({ count = 6 }) => {
     </div>
   );
 };
+

@@ -35,3 +35,4 @@ try {
 }
 
 export { app, auth, db, storage, isFirebaseConnected };
+

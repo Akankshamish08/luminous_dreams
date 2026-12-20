@@ -35,7 +35,7 @@ export const PoliciesPage = () => {
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center justify-center gap-2 border-b border-luxury-200 pb-4 mb-10 overflow-x-auto">
+        <div className="flex items-center justify-start sm:justify-center gap-2 border-b border-luxury-200 pb-4 mb-10 overflow-x-auto no-scrollbar px-2">
           <button
             onClick={() => handleTabClick('shipping')}
             className={`flex items-center gap-2 text-xs uppercase tracking-wider font-semibold px-4 py-2.5 rounded-full transition-all shrink-0 ${
@@ -190,3 +190,4 @@ export const PoliciesPage = () => {
     </div>
   );
 };
+

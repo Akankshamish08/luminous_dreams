@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, Sparkles, Instagram } from 'lucide-react';
 import { submitContactInquiry } from '../firebase/subscriberService';
 import toast from 'react-hot-toast';
 
@@ -87,6 +87,24 @@ export const ContactPage = () => {
                     <p className="font-semibold text-luxury-900 uppercase text-[10px] tracking-wider">Direct Line & WhatsApp</p>
                     <p className="text-sm font-serif text-luxury-800 mt-0.5">+91 (022) 8921-7000</p>
                     <p className="text-luxury-400 mt-0.5">Mon to Sat, 10:00 AM – 7:00 PM IST</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-luxury-100 text-luxury-600 flex items-center justify-center shrink-0">
+                    <Instagram size={16} />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-luxury-900 uppercase text-[10px] tracking-wider">Instagram Official</p>
+                    <a
+                      href="https://www.instagram.com/luminousdreams_._"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm font-serif text-luxury-800 hover:text-luxury-950 underline underline-offset-4 mt-0.5 block"
+                    >
+                      @luminousdreams_._
+                    </a>
+                    <p className="text-luxury-400 mt-0.5">DM for custom orders, hampers & daily rituals</p>
                   </div>
                 </div>
 

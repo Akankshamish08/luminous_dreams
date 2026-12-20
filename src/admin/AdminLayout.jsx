@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Package, 
-  ShoppingBag, 
-  Users, 
-  Star, 
-  Tag, 
-  Store, 
-  LogOut, 
-  ShieldCheck, 
-  Menu, 
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  Users,
+  Star,
+  Tag,
+  Store,
+  LogOut,
+  ShieldCheck,
+  Menu,
   X,
   Sparkles
 } from 'lucide-react';
@@ -32,7 +32,7 @@ export const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-luxury-100/40 flex flex-col md:flex-row font-sans">
-      
+
       {/* Mobile Top Header for Admin */}
       <div className="md:hidden bg-luxury-950 text-luxury-100 p-4 flex items-center justify-between border-b border-luxury-800">
         <div className="flex items-center gap-2">
@@ -47,11 +47,18 @@ export const AdminLayout = () => {
         </button>
       </div>
 
+      {/* Backdrop overlay for mobile */}
+      {isSidebarOpen && (
+        <div
+          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 md:hidden animate-fade-in"
+        />
+      )}
+
       {/* Admin Sidebar Navigation */}
-      <aside 
-        className={`fixed md:sticky top-0 inset-y-0 left-0 z-40 w-64 bg-luxury-950 text-luxury-100 flex flex-col justify-between p-6 transition-transform duration-300 ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
-        } shadow-2xl md:shadow-none h-screen`}
+      <aside
+        className={`fixed md:sticky top-0 inset-y-0 left-0 z-40 w-64 bg-luxury-950 text-luxury-100 flex flex-col justify-between p-6 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+          } shadow-2xl md:shadow-none h-screen`}
       >
         <div>
           {/* Logo & Portal Identity */}
@@ -64,9 +71,15 @@ export const AdminLayout = () => {
                 Administrative Atelier
               </span>
             </Link>
-            <div className="mt-4 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-luxury-900 border border-luxury-800 text-[11px] text-luxury-300">
-              <ShieldCheck size={14} className="text-luxury-400" />
-              <span className="truncate">{user?.displayName || 'Administrator'}</span>
+            <div className="mt-4 px-3 py-2 rounded-xl bg-luxury-900 border border-luxury-800 text-[11px] text-luxury-300">
+              <div className="flex items-center gap-1.5 font-medium text-white">
+                <ShieldCheck size={14} className="text-luxury-400 shrink-0" />
+                <span className="truncate">{user?.displayName || 'Administrator'}</span>
+                <span className="ml-auto text-[9px] bg-luxury-800 text-luxury-300 px-1.5 py-0.5 rounded font-sans uppercase">Admin</span>
+              </div>
+              <p className="text-[10px] text-luxury-400 font-mono mt-0.5 truncate pl-5">
+                {user?.email}
+              </p>
             </div>
           </div>
 
@@ -81,10 +94,9 @@ export const AdminLayout = () => {
                   end={item.end}
                   onClick={() => setIsSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-medium tracking-wider uppercase transition-all ${
-                      isActive
-                        ? 'bg-luxury-800 text-white font-semibold shadow-md border-l-4 border-luxury-400'
-                        : 'text-luxury-400 hover:text-luxury-100 hover:bg-luxury-900/60'
+                    `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-medium tracking-wider uppercase transition-all ${isActive
+                      ? 'bg-luxury-800 text-white font-semibold shadow-md border-l-4 border-luxury-400'
+                      : 'text-luxury-400 hover:text-luxury-100 hover:bg-luxury-900/60'
                     }`
                   }
                 >
@@ -120,7 +132,7 @@ export const AdminLayout = () => {
           <button
             onClick={() => {
               logout();
-              navigate('/login');
+              navigate('/admin/login');
             }}
             className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 transition-colors text-left"
           >
@@ -138,3 +150,4 @@ export const AdminLayout = () => {
     </div>
   );
 };
+

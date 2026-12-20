@@ -56,9 +56,9 @@ export const Navbar = () => {
   return (
     <>
       {/* Top Luxury Announcement Banner */}
-      <div className="bg-luxury-900 text-luxury-100 text-[11px] sm:text-xs py-2 px-4 text-center tracking-widest uppercase font-medium flex items-center justify-center gap-2 border-b border-luxury-800">
+      <div className="bg-luxury-900 text-luxury-100 text-[10px] sm:text-xs py-1.5 sm:py-2 px-2 sm:px-4 text-center tracking-wider sm:tracking-widest uppercase font-medium flex items-center justify-center gap-2 border-b border-luxury-800">
         <Sparkles size={12} className="text-luxury-400 animate-pulse hidden sm:inline" />
-        <span>Complimentary Luxury Gift Packaging • Free Express Delivery Over ₹2,500</span>
+        <span className="truncate">Complimentary Luxury Gift Packaging • Free Express Delivery Over ₹2,500</span>
         <Sparkles size={12} className="text-luxury-400 animate-pulse hidden sm:inline" />
       </div>
 
@@ -66,21 +66,21 @@ export const Navbar = () => {
       <header 
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-luxury-100 py-3.5' 
-            : 'bg-white/90 backdrop-blur-sm border-b border-luxury-100/60 py-4 sm:py-5'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-luxury-100 py-2.5 sm:py-3.5' 
+            : 'bg-white/90 backdrop-blur-sm border-b border-luxury-100/60 py-3 sm:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-1 sm:gap-4">
             
             {/* Mobile Hamburger Button */}
             <div className="flex items-center lg:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 -ml-2 text-luxury-800 hover:text-luxury-600 focus:outline-none"
+                className="p-1.5 sm:p-2 -ml-1 text-luxury-800 hover:text-luxury-600 focus:outline-none"
                 aria-label="Toggle menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={22} className="sm:w-6 sm:h-6" /> : <Menu size={22} className="sm:w-6 sm:h-6" />}
               </button>
             </div>
 
@@ -104,19 +104,19 @@ export const Navbar = () => {
             </nav>
 
             {/* Centered Brand Logo */}
-            <div className="text-center">
+            <div className="text-center flex-shrink min-w-0">
               <Link to="/" className="inline-block group">
-                <span className="block font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight text-luxury-950 font-normal group-hover:text-luxury-700 transition-colors">
+                <span className="block font-serif text-lg sm:text-2xl lg:text-3xl xl:text-4xl tracking-tight text-luxury-950 font-normal group-hover:text-luxury-700 transition-colors whitespace-nowrap">
                   Luminous Dreams
                 </span>
-                <span className="block text-[8px] sm:text-[9px] tracking-[0.25em] uppercase text-luxury-500 font-sans font-medium -mt-1">
+                <span className="block text-[7px] sm:text-[9px] tracking-[0.22em] uppercase text-luxury-500 font-sans font-medium -mt-0.5 sm:-mt-1">
                   Maison de Luxe
                 </span>
               </Link>
             </div>
 
             {/* Right Desktop Nav & Icons */}
-            <div className="flex items-center space-x-6 sm:space-x-8">
+            <div className="flex items-center space-x-1 sm:space-x-6 lg:space-x-8">
               <nav className="hidden lg:flex items-center space-x-8">
                 {navLinks.slice(3).map((link) => (
                   <NavLink
@@ -136,26 +136,26 @@ export const Navbar = () => {
               </nav>
 
               {/* Action Icons */}
-              <div className="flex items-center space-x-3 sm:space-x-4">
+              <div className="flex items-center space-x-0.5 sm:space-x-2 md:space-x-3">
                 
                 {/* Search Trigger */}
                 <button
                   onClick={() => setIsSearchOpen(true)}
-                  className="p-2 text-luxury-800 hover:text-luxury-500 transition-colors"
+                  className="p-1.5 sm:p-2 text-luxury-800 hover:text-luxury-500 transition-colors"
                   aria-label="Search"
                 >
-                  <Search size={20} />
+                  <Search size={18} className="sm:w-5 sm:h-5" />
                 </button>
 
                 {/* Wishlist Icon */}
                 <Link
                   to="/wishlist"
-                  className="p-2 text-luxury-800 hover:text-luxury-500 transition-colors relative"
+                  className="p-1.5 sm:p-2 text-luxury-800 hover:text-luxury-500 transition-colors relative"
                   aria-label="Wishlist"
                 >
-                  <Heart size={20} />
+                  <Heart size={18} className="sm:w-5 sm:h-5" />
                   {wishlistCount > 0 && (
-                    <span className="absolute 1 top-0.5 right-0.5 w-4 h-4 rounded-full bg-luxury-600 text-white text-[10px] font-semibold flex items-center justify-center shadow-sm">
+                    <span className="absolute top-0 right-0 sm:top-0.5 sm:right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-luxury-600 text-white text-[9px] sm:text-[10px] font-semibold flex items-center justify-center shadow-sm">
                       {wishlistCount}
                     </span>
                   )}
@@ -164,12 +164,12 @@ export const Navbar = () => {
                 {/* Shopping Cart Icon */}
                 <Link
                   to="/cart"
-                  className="p-2 text-luxury-800 hover:text-luxury-500 transition-colors relative"
+                  className="p-1.5 sm:p-2 text-luxury-800 hover:text-luxury-500 transition-colors relative"
                   aria-label="Shopping Cart"
                 >
-                  <ShoppingBag size={20} />
+                  <ShoppingBag size={18} className="sm:w-5 sm:h-5" />
                   {totalItemsCount > 0 && (
-                    <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-luxury-900 text-white text-[10px] font-semibold flex items-center justify-center shadow-sm">
+                    <span className="absolute top-0 right-0 sm:top-0.5 sm:right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-luxury-900 text-white text-[9px] sm:text-[10px] font-semibold flex items-center justify-center shadow-sm">
                       {totalItemsCount}
                     </span>
                   )}
@@ -179,10 +179,10 @@ export const Navbar = () => {
                 <div className="relative">
                   <button
                     onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                    className="flex items-center gap-1 p-2 text-luxury-800 hover:text-luxury-500 transition-colors focus:outline-none"
+                    className="flex items-center gap-1 p-1.5 sm:p-2 text-luxury-800 hover:text-luxury-500 transition-colors focus:outline-none"
                     aria-label="User Account"
                   >
-                    <User size={20} />
+                    <User size={18} className="sm:w-5 sm:h-5" />
                     {user && (
                       <span className="hidden md:inline text-xs font-medium text-luxury-800 max-w-[80px] truncate">
                         {user.displayName?.split(' ')[0] || 'Account'}
@@ -344,3 +344,4 @@ export const Navbar = () => {
     </>
   );
 };
+

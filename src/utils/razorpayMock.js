@@ -86,3 +86,4 @@ export const initiateRazorpayPayment = async ({
     }, 1200);
   });
 };
+

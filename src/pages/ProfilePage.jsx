@@ -86,7 +86,7 @@ export const ProfilePage = () => {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <Link to="/orders" className="btn-luxury-outline rounded-xl text-xs py-2.5 px-4 flex items-center gap-1.5">
               <Package size={15} />
               <span>View Order History</span>

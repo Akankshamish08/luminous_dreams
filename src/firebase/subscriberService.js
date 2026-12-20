@@ -46,3 +46,4 @@ export const submitContactInquiry = async (formData) => {
   localStorage.setItem(LOCAL_INQUIRIES, JSON.stringify(stored));
   return true;
 };
+

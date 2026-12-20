@@ -150,3 +150,4 @@ Production-ready Firestore rules (`firestore.rules`) and Storage rules (`storage
 - Products, categories, reviews, and coupons are publicly readable.
 - Only authenticated admins can create, edit, or delete catalog items, coupons, and orders.
 - Customers can only read and manage their own orders and address records.
+

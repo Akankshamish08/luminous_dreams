@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LuxuryLoader } from '../components/common/LuxuryLoader';
 import toast from 'react-hot-toast';
 
 export const AdminRoute = ({ children }) => {
@@ -8,22 +9,18 @@ export const AdminRoute = ({ children }) => {
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-luxury-50">
-        <p className="font-serif text-lg text-luxury-700 animate-pulse">Verifying administrative security clearance...</p>
-      </div>
-    );
+    return <LuxuryLoader mode="fullScreen" message="Verifying security clearance..." />;
   }
 
-  if (!user) {
-    toast.error('Administrative sign-in required.');
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  if (!isAdmin) {
-    toast.error('Access restricted to authorized administrators.');
-    return <Navigate to="/" replace />;
+  if (!user || !isAdmin) {
+    if (user && !isAdmin) {
+      toast.error('Access restricted to authorized administrators. Please sign in with an admin account.');
+    } else {
+      toast.error('Administrative clearance required.');
+    }
+    return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 
   return children;
 };
+
